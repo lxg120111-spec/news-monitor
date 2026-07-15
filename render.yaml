@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: news-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: WECHAT_WEBHOOK_URL
+        value: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=dc553f66-5899-4e11-bd75-4111f1653cf4"
+      - key: PYTHON_VERSION
+        value: "3.11"
